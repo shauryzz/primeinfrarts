@@ -1,0 +1,85 @@
+.layout {
+  display: grid;
+  grid-template-areas: "intro" "logos" "note" "action";
+  justify-items: center;
+}
+.intro { grid-area: intro; }
+.intro h2 span { display: block; }
+.reel {
+  --gap: clamp(10px, 1.2vw, 18px);
+  grid-area: logos;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 1180px;
+}
+.window {
+  overflow: hidden;
+  display: grid;
+  gap: var(--gap);
+  padding-block: 3px;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+.track { display: flex; width: max-content; animation: drift 42s linear infinite; }
+.track:nth-child(2) { animation-direction: reverse; }
+.group {
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: max(164px, calc(25cqi - var(--gap)));
+  height: clamp(112px, 9vw, 132px);
+  padding: 14px;
+  text-align: center;
+  border: 1px solid rgb(28 28 27 / .1);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 2px 4px rgb(28 28 27 / .035);
+}
+.mark {
+  display: block;
+  width: min(84%, 180px);
+  height: 68%;
+  object-fit: contain;
+  object-position: center;
+}
+/* This square PNG carries a wide wordmark in its central band. */
+.mark[src$="/motherson.png"] { width: min(80%, 152px); object-fit: cover; }
+.wordmark {
+  max-width: 16ch;
+  color: var(--ink);
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+@keyframes drift { to { transform: translateX(-50%); } }
+.ctaRow:global(.partners-header) { grid-area: action; display: block; margin: 22px 0 0; }
+.note {
+  grid-area: note;
+  max-width: 72ch;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .window { mask-image: none; }
+  .track { width: 100%; animation: none; }
+  .group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: 0; }
+  .card { width: auto; }
+  .group[aria-hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .window { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group { grid-template-columns: minmax(0, 1fr); }
+}

@@ -5,7 +5,8 @@ import LegacyStory from '@/components/WallStudy';
 import styles from '@/components/Homepage.module.css';
 import FinishSequence from '@/components/FinishSequence';
 import FilmReel from '@/components/FilmReel';
-import PartnerWall from '@/components/PartnerWall';
+import OrganisationReel from '@/components/OrganisationReel';
+import reelStyles from '@/components/OrganisationReel.module.css';
 import {homepageOrganisations, visuals} from '@/data/visuals';
 export default function Home(){return <div className={styles.home}>
  <CinematicStage/>
@@ -40,7 +41,17 @@ export default function Home(){return <div className={styles.home}>
    </div>
  </section>
  <FilmReel/>
- <section className="craft-section" aria-labelledby="craft-section-title"><div className="wrap"><div className="craft-heading" data-appear><div><h2 id="craft-section-title">Built with skill.<br/><i>Finished with intent.</i></h2></div><p>We work from excavation to the last interior detail, across demanding technical, commercial and institutional environments.</p></div><div className="craft-stage" data-appear><figure className="craft-primary"><Image src={visuals.rebar} fill alt="Ribbed steel reinforcing bars seen at close range in angled light" sizes="(max-width:700px) 100vw, 58vw" unoptimized/><figcaption><strong>Precision in every layer.</strong></figcaption></figure><div className="craft-secondary"><figure className="craft-secondary-card"><Image src={visuals.craft} fill alt="A joiner holds a chisel against timber while raising a wooden mallet" sizes="(max-width:700px) 100vw, 34vw" unoptimized/><figcaption><strong>Materials resolved with care.</strong></figcaption></figure><figure className="craft-secondary-card"><Image src={visuals.stage} fill alt="Rows of seats beneath the curved timber ribs of a concert hall" sizes="(max-width:700px) 100vw, 34vw" unoptimized/><figcaption><strong>Spaces shaped for performance.</strong></figcaption></figure></div></div><div className="craft-manifesto" data-appear><p>Technical depth, material discipline and finishes that feel considered at every scale.</p><Link href="/services" className="craft-text-link">Explore all services <span aria-hidden="true">↗</span></Link></div></div></section>
- <section className="home-partners"><div className="wrap"><div className="partners-header" data-appear><h2>Experience across<br/><i>distinct environments.</i></h2><div><p>Our historical records include work for major organisations, public institutions, hospitals, media spaces and industrial clients.</p><Link className="line-link" href="/work">See the experience archive <span aria-hidden="true">↗</span></Link></div></div><div data-appear><PartnerWall compact organisations={homepageOrganisations}/></div><p className="logos-qualifier">Featured organisations from historical project and association records. The nature of individual relationships varies.</p></div></section>
- <section className="last-image"><Image src={visuals.evening} alt="A broad illuminated canopy welcomes visitors at a building entrance after dark" fill sizes="100vw" unoptimized/><div className="last-image-scrim"/><div className="wrap last-image-inner"><h2>Have something<br/><i>worth building?</i></h2><Link href="/contact" className="action-ivory">Let’s talk <span aria-hidden="true">↗</span></Link></div></section>
+ <section className="home-partners" aria-labelledby="organisations-title">
+   <div className={`wrap ${reelStyles.layout}`}>
+     <div className={`experience-showcase-heading ${reelStyles.intro}`} data-appear>
+       <h2 id="organisations-title">Experience across <span>distinct environments.</span></h2>
+       <p>Our historical records include work for major organisations, public institutions, hospitals, media spaces and industrial clients.</p>
+     </div>
+     <OrganisationReel organisations={homepageOrganisations} />
+     <p className={reelStyles.note}>Featured organisations from historical project and association records. The nature of individual relationships varies.</p>
+     <div className={`partners-header ${reelStyles.ctaRow}`}>
+       <Link className="line-link" href="/work">Explore our work <span aria-hidden="true">↗</span></Link>
+     </div>
+   </div>
+ </section>
  </div>}

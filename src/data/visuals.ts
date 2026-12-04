@@ -60,6 +60,8 @@ export const clientMarks = [
 ];
 
 export const homepageOrganisations: OrganisationCredit[] = [
+  {name: 'Larsen & Toubro', src: partnerLogos.lt},
+  {name: 'Tata Projects', src: partnerLogos.tata},
   {name: 'Embassy of Spain'},
   {name: 'Canadian High Commission'},
   {name: 'Sahara India Parivar', src: partnerLogos.sahara},
