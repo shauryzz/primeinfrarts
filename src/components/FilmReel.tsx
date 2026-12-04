@@ -110,7 +110,7 @@ export default function FilmReel() {
       aria-labelledby="experience-showcase-title"
     >
       <div className="wrap experience-showcase-heading" data-appear>
-        <h2 id="experience-showcase-title">Built beyond<br /><span>the surface.</span></h2>
+        <h2 id="experience-showcase-title">Built beyond <span>the surface.</span></h2>
         <p>One team. Different disciplines. We bring structural expertise and interior craftsmanship to every stage of a project.</p>
       </div>
 
