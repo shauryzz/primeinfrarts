@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+import {services} from '@/data/services';
+export default function ServiceCatalogue({id}:{id:string}){const data=services.find(x=>x.id===id);const [expanded,setExpanded]=useState<number[]>([0]);if(!data)return null;const toggle=(i:number)=>setExpanded(x=>x.includes(i)?x.filter(a=>a!==i):[...x,i]);return <div className="service-catalogue">{data.groups.map((group,i)=><div className={`catalogue-group ${expanded.includes(i)?'opened':''}`} key={i}><button type="button" aria-expanded={expanded.includes(i)} onClick={()=>toggle(i)}><span>{String(i+1).padStart(2,'0')}</span><strong>{group.title}</strong><b>{expanded.includes(i)?'−':'+'}</b></button><div className="catalogue-inner" hidden={!expanded.includes(i)}><ul>{group.items.map((item,j)=><li key={j}>{item}</li>)}</ul></div></div>)}</div>}
